@@ -1,25 +1,33 @@
-from faker import Faker
-import random
-import time
-import json
+import pandas as pd
+import numpy as np
+import os
 
-fake = Faker()
+# Make sure data directory exists
+os.makedirs("data", exist_ok=True)
 
-def generate_transaction():
-    return {
-        "amount": round(random.uniform(1, 1000), 2),
-        "transaction_type": random.choice(["POS", "Online", "ATM"]),
-        "timestamp": fake.date_time_this_year().isoformat(),
-        "location": fake.city(),
-        "device_type": random.choice(["Mobile", "Desktop", "Tablet"])
-    }
+# Column names as per the dataset
+columns = ['Time', 'Amount'] + [f'V{i}' for i in range(1, 29)]
 
-if __name__ == "__main__":
-    print("Simulating live transaction stream... Press Ctrl+C to stop.\n")
-    try:
-        while True:
-            transaction = generate_transaction()
-            print(json.dumps(transaction, indent=2))
-            time.sleep(2)
-    except KeyboardInterrupt:
-        print("\nStreaming stopped.")
+# Number of synthetic rows to generate
+num_rows = 5
+
+# Generate random sample data
+np.random.seed(42)  # For reproducibility
+data = {
+    'Time': np.random.randint(0, 172792, size=num_rows),  # Time in seconds
+    'Amount': np.round(np.random.uniform(0, 1000, size=num_rows), 2)  # Transaction amount
+}
+
+# Generate V1 to V28 columns with random floats (mean=0, std=1)
+for v in columns[2:]:
+    data[v] = np.random.normal(0, 1, size=num_rows)
+
+# Create DataFrame
+df_new = pd.DataFrame(data, columns=columns)
+
+# Save to CSV
+output_path = "data/new_data.csv"
+df_new.to_csv(output_path, index=False)
+
+print(f"✅ Synthetic new data generated and saved to {output_path}")
+print(df_new.head())

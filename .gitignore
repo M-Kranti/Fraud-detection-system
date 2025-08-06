@@ -1,4 +1,68 @@
-venv/ 
-__pycache__/ 
-*.pyc 
-*.pkl 
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+env.bak/
+venv.bak/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data files (optional, if you want to avoid large dataset uploads)
+data/
+
+# Model files (optional, if you want to avoid large model files)
+*.pkl
+
+# Python test cache
+.pytest_cache/
+
+# Flask stuff
+instance/
+.webassets-cache
+
+# Others
+*.sqlite3
+
+# Ignore API keys or secrets file (if any)
+*.env
